@@ -83,26 +83,30 @@ async function loadChapter(item) {
   return parsed;
 }
 
-function chapterNumber(i) {
-  const item = state.flat[i];
-  const m = item.title.match(/第(.+?)章/);
+function tocNum(i) {
+  const m = state.flat[i].title.match(/第.+?章/);
   return m ? m[0] : String(i + 1);
 }
 
-function buildToc(container, currentIdx) {
+function tocRows(currentIdx) {
   let html = '';
-  state.manifest.volumes.forEach(vol => {
-    html += `<div class="vol-name">${escapeHtml(vol.name)}</div>`;
-    vol.chapters.forEach(ch => {
-      const gi = state.flat.findIndex(f => f.file === ch.file);
-      const cur = gi === currentIdx ? ' current' : '';
-      html += `<button class="chapter-link${cur}" data-idx="${gi}">
-        <span class="num">${escapeHtml(chapterNumber(gi))}</span>
-        <span>${escapeHtml(ch.title.replace(/^第.+?章\s*/, ''))}</span>
-      </button>`;
-    });
+  let lastVol = null;
+  state.flat.forEach((item, gi) => {
+    if (item.vol !== lastVol) {
+      html += `<div class="vol-name">${escapeHtml(item.vol)}</div>`;
+      lastVol = item.vol;
+    }
+    const cur = gi === currentIdx ? ' current' : '';
+    html += `<button class="chapter-link${cur}" data-idx="${gi}">
+      <span class="num">${tocNum(gi)}</span>
+      <span>${escapeHtml(item.title.replace(/^第.+?章\s*/, ''))}</span>
+    </button>`;
   });
-  container.innerHTML = html;
+  return html;
+}
+
+function buildToc(container, currentIdx) {
+  container.innerHTML = tocRows(currentIdx);
   container.querySelectorAll('.chapter-link').forEach(el => {
     el.addEventListener('click', () => {
       closeDrawer();
@@ -119,22 +123,13 @@ function renderHome() {
   const resume = state.progress && state.progress.idx >= 0 && state.progress.idx < state.flat.length
     ? `<button id="btn-resume" class="resume">继续阅读 · ${escapeHtml(state.flat[state.progress.idx].title)}</button>`
     : '';
-  const vol = state.manifest.volumes[0];
-  const listHtml = vol.chapters.map(ch => {
-    const gi = state.flat.findIndex(f => f.file === ch.file);
-    return `<button class="chapter-link${gi === (state.progress ? state.progress.idx : -1) ? ' current' : ''}" data-idx="${gi}">
-      <span class="num">${escapeHtml(chapterNumber(gi))}</span>
-      <span>${escapeHtml(ch.title.replace(/^第.+?章\s*/, ''))}</span>
-    </button>`;
-  }).join('');
+  const listHtml = tocRows(state.progress ? state.progress.idx : -1);
   $('#main').innerHTML = `
     <div class="home">
       <div class="home-hero">
         <h1 class="home-book">${BOOK_TITLE}</h1>
-        <p class="home-sub">${escapeHtml(vol.name)}</p>
       </div>
       ${resume}
-      <div class="vol-name">${escapeHtml(vol.name)}</div>
       ${listHtml}
     </div>`;
   const btnResume = $('#btn-resume');
