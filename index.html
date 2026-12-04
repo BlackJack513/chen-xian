@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-fs="2">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>沉仙</title>
+<meta name="description" content="长篇修仙小说《沉仙》在线阅读">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%233d6b6f'/%3E%3Ccircle cx='16' cy='13' r='7' fill='none' stroke='%23f7f3ea' stroke-width='2.5'/%3E%3Crect x='8' y='23' width='16' height='2.5' rx='1' fill='%23f7f3ea'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<header id="bar" hidden>
+  <button id="btn-back" class="icon-btn" aria-label="返回目录">
+    <span class="i-back" aria-hidden="true"></span>
+  </button>
+  <div id="bar-title" class="bar-title"></div>
+  <div class="bar-actions">
+    <button id="btn-font" class="icon-btn" aria-label="字号与主题">Aa</button>
+    <button id="btn-toc" class="icon-btn" aria-label="目录">
+      <span class="i-toc" aria-hidden="true"></span>
+    </button>
+  </div>
+  <div id="read-progress" aria-hidden="true"></div>
+</header>
+
+<main id="main">
+  <div id="loading" class="loading">正在加载……</div>
+</main>
+
+<div id="drawer-mask" hidden></div>
+<aside id="drawer" aria-label="目录">
+  <div class="drawer-head">
+    <span>目录</span>
+    <button id="btn-toc-close" class="icon-btn" aria-label="关闭目录">
+      <span class="i-close" aria-hidden="true"></span>
+    </button>
+  </div>
+  <nav id="toc-list"></nav>
+</aside>
+
+<button id="fab" hidden aria-label="朗读本章">
+  <span id="fab-icon" class="i-play" aria-hidden="true"></span>
+</button>
+
+<div id="ttsbar" hidden>
+  <div id="tts-status" class="tts-status">正在朗读</div>
+  <div class="tts-controls">
+    <div class="tts-field">
+      <span>语速</span>
+      <input id="tts-rate" type="range" min="0.6" max="2" step="0.1" value="1" aria-label="朗读语速">
+      <span id="tts-rate-val">1.0x</span>
+    </div>
+    <div class="tts-field tts-voice-row">
+      <span>音色</span>
+      <select id="tts-voice" aria-label="朗读音色"></select>
+    </div>
+    <div class="tts-field tts-btn-row">
+      <button id="btn-tts-restart" class="tts-mini">从头读</button>
+      <button id="btn-tts-stop" class="tts-mini">停止</button>
+    </div>
+  </div>
+</div>
+
+<div id="font-panel" hidden>
+  <div class="fp-row">
+    <span>字号</span>
+    <div class="fp-size">
+      <button class="fp-size-btn" data-fs="1" aria-label="小">A</button>
+      <button class="fp-size-btn" data-fs="2" aria-label="中">A</button>
+      <button class="fp-size-btn" data-fs="3" aria-label="大">A</button>
+      <button class="fp-size-btn" data-fs="4" aria-label="特大">A</button>
+    </div>
+  </div>
+  <div class="fp-row">
+    <span>主题</span>
+    <div class="fp-theme">
+      <button id="btn-theme-auto" class="fp-theme-btn">跟随系统</button>
+      <button id="btn-theme-light" class="fp-theme-btn">浅色</button>
+      <button id="btn-theme-dark" class="fp-theme-btn">深色</button>
+    </div>
+  </div>
+</div>
+
+<div id="toast" hidden></div>
+
+<script src="assets/app.js"></script>
+</body>
+</html>
