@@ -4,23 +4,11 @@ const path = require('path');
 const ROOT = __dirname;
 const SRC = path.join(ROOT, '正文');
 const OUT = path.join(ROOT, 'manifest.json');
-
-const CN_NUM = { '零': 0, '一': 1, '二': 2, '两': 2, '三': 3, '四': 4, '五': 5, '六': 6, '七': 7, '八': 8, '九': 9, '十': 10 };
-
-function cnToNum(s) {
-  if (!/^[零一二两三四五六七八九十]+$/.test(s)) return null;
-  if (s === '十') return 10;
-  const parts = s.split('十');
-  const head = parts[0] ? CN_NUM[parts[0]] : 1;
-  const tail = parts[1] ? CN_NUM[parts[1]] : 0;
-  if (parts.length === 1) return CN_NUM[s];
-  return head * 10 + tail;
-}
+const VOLUME_ORDER = ['折腰卷', '登霄卷', '沉渊卷'];
 
 function volKey(name) {
-  const m = name.match(/卷([零一二两三四五六七八九十]+)/);
-  const n = m ? cnToNum(m[1]) : null;
-  return n === null ? [1, name] : [0, String(n).padStart(4, '0')];
+  const i = VOLUME_ORDER.indexOf(name);
+  return i === -1 ? [VOLUME_ORDER.length, name] : [i, ''];
 }
 
 function chapterKey(fileName) {
